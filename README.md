@@ -19,16 +19,16 @@ vim.pack.add({
     { src = "https://github.com/sabihDev/Sabih.nvim" },
 })
 
-require("Sabih").setup()
+require("sabih").setup()
 ```
 
 ### Using `lazy.nvim`
 
 ```lua
 {
-    "sabihDev/toodle.nvim",
+    "sabihDev/Sabih.nvim",
     config = function()
-        require("Sabih").setup()
+        require("sabih").setup()
     end,
 }
 ```
