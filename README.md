@@ -1,4 +1,4 @@
-# toodle.nvim
+# Sabih.nvim
 
 A tiny TODO/FIXME/markdown-checkbox picker for Neovim, with live fuzzy search and preview. No dependencies.
 
