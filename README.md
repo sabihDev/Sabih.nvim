@@ -16,19 +16,19 @@ A tiny TODO/FIXME/markdown-checkbox picker for Neovim, with live fuzzy search an
 
 ```lua
 vim.pack.add({
-    { src = "https://github.com/<your-username>/toodle.nvim" },
+    { src = "https://github.com/sabihDev/Sabih.nvim" },
 })
 
-require("toodle").setup()
+require("Sabih").setup()
 ```
 
 ### Using `lazy.nvim`
 
 ```lua
 {
-    "<your-username>/toodle.nvim",
+    "sabihDev/toodle.nvim",
     config = function()
-        require("toodle").setup()
+        require("Sabih").setup()
     end,
 }
 ```
