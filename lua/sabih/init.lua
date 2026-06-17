@@ -89,6 +89,30 @@ end
 local function fmt_entry(item)
 	return string.format("[%s] %s:%d  %s", item.tag, item.file_name, item.row, item.text)
 end
+-- ──────────────────────────────────────────────────────────────
+-- Theming
+-- ──────────────────────────────────────────────────────────────
+-- Define our own highlight groups linked to standard groups that every
+-- colorscheme sets. Re-running this on ColorScheme keeps it in sync when
+-- the user switches themes mid-session.
+local function setup_highlights()
+	local link = vim.api.nvim_set_hl
+	link(0, "ToodleNormal", { link = "NormalFloat", default = true })
+	link(0, "ToodleBorder", { link = "FloatBorder", default = true })
+	link(0, "ToodleTitle", { link = "FloatTitle", default = true })
+	link(0, "ToodleCursorLine", { link = "PmenuSel", default = true })
+	link(0, "ToodleMatchLine", { link = "CursorLine", default = true })
+end
+
+setup_highlights()
+vim.api.nvim_create_autocmd("ColorScheme", {
+	callback = setup_highlights,
+})
+
+-- winhighlight string shared by all three floating windows so border/title/
+-- background all track the active colorscheme instead of editor defaults
+local FLOAT_WINHL =
+"Normal:ToodleNormal,FloatBorder:ToodleBorder,FloatTitle:ToodleTitle,CursorLine:ToodleCursorLine"
 
 local function open_picker(all_items, origin_win)
 	local width = math.floor(vim.o.columns * 0.9)
